@@ -31,7 +31,9 @@
                 if (!container.id) container.id = 'miniFeatured_' + Math.random().toString(36).slice(2,9);
 
                 (function(container, videoId){
-                    var player = new YT.Player(container, {
+                    var playerTarget = document.createElement('div');
+                    container.appendChild(playerTarget);
+                    var player = new YT.Player(playerTarget, {
                         videoId: videoId,
                         playerVars: {
                             autoplay: 1,
